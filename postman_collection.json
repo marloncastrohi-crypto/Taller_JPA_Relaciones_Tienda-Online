@@ -1,0 +1,108 @@
+{
+  "info": {
+    "name": "Tienda Online - Taller",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "item": [
+    {
+      "name": "Crear Cliente con Direccion",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Juan Perez\",\n  \"email\": \"juan@example.com\",\n  \"direccion\": {\n    \"calle\": \"Calle 1\",\n    \"ciudad\": \"Bogota\",\n    \"pais\": \"Colombia\",\n    \"zip\": \"110111\"\n  }\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/clientes",
+          "host": [
+            "http://localhost:8080"
+          ],
+          "path": [
+            "clientes"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Crear Producto",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "{\n  \"nombre\": \"Nuevo Producto\",\n  \"precio\": 50.0,\n  \"stock\": 20\n}"
+        },
+        "url": {
+          "raw": "http://localhost:8080/productos",
+          "host": [
+            "http://localhost:8080"
+          ],
+          "path": [
+            "productos"
+          ]
+        }
+      }
+    },
+    {
+      "name": "Asignar Categoria",
+      "request": {
+        "method": "POST",
+        "url": {
+          "raw": "http://localhost:8080/productos/1/categorias?nombre=Backend",
+          "host": [
+            "http://localhost:8080"
+          ],
+          "path": [
+            "productos",
+            "1",
+            "categorias"
+          ],
+          "query": [
+            {
+              "key": "nombre",
+              "value": "Backend"
+            }
+          ]
+        }
+      }
+    },
+    {
+      "name": "Crear Pedido con 2 items",
+      "request": {
+        "method": "POST",
+        "header": [
+          {
+            "key": "Content-Type",
+            "value": "application/json"
+          }
+        ],
+        "body": {
+          "mode": "raw",
+          "raw": "[\n  {\n    \"productoId\": 1,\n    \"cantidad\": 2\n  },\n  {\n    \"productoId\": 2,\n    \"cantidad\": 1\n  }\n]"
+        },
+        "url": {
+          "raw": "http://localhost:8080/clientes/1/pedidos",
+          "host": [
+            "http://localhost:8080"
+          ],
+          "path": [
+            "clientes",
+            "1",
+            "pedidos"
+          ]
+        }
+      }
+    }
+  ]
+}
